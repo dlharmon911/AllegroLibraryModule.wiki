@@ -67,4 +67,9 @@ namespace al
 	}
 }
 ```
-You can check out the example application using the modules in the source code.
+### Thanks!
+
+Thank you for being interested and possible using these modules. You can check out the example application using the modules in the source code. If you have question or concerns you can go to the [Allegro Discord](https://discord.gg/2sVamVM4).
+
+
+
