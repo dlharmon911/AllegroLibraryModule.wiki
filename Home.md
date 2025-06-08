@@ -31,15 +31,40 @@ namespace ALLEGRO
 
 To upgrade to C++ the naked pointers were removed in favor of C++ shared pointers. 
 
+```
+namespace ALLEGRO
+{
+	export using BITMAP = typename std::shared_ptr<INTERNAL::BITMAP_DATA>;
+}
+```
 
+## Underlying Types
+
+The functionality of using the base types and their destroyers are still there under their respective internal namespace. However, items created by these objects will not be able to be used in the module's functions as they only take shared pointers.
 ```
 namespace ALLEGRO
 {
 	namespace INTERNAL
 	{
 		export using BITMAP_DATA = typename ALLEGRO_BITMAP;
+		export using BITMAP_DATA_PTR = std::add_pointer<BITMAP_DATA>::type;
 	}
+}
 
-	export using BITMAP = typename std::shared_ptr<INTERNAL::BITMAP_DATA>;
+namespace al
+{
+	namespace internal
+	{
+		export inline auto create_bitmap(int32_t width, int32_t height) -> ALLEGRO::INTERNAL::BITMAP_DATA_PTR
+		{
+			return al_create_bitmap(width, height);
+		}
+
+		export inline auto destroy_bitmap(ALLEGRO::INTERNAL::BITMAP_DATA_PTR data) -> void
+		{
+			al_destroy_bitmap(data);
+		}
+	}
 }
 ```
+You can check out the example application using the modules in the source code.
