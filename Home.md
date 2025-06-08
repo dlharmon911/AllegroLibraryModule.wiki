@@ -17,7 +17,7 @@ namespace al
 }
 ``` 
 
-This in itself, created some issues as some names lost meaning without their prefixes or their names weren't representative of what it was.
+This in itself, created some issues as some item names lost their meaning without the prefixes or their names weren't representative of what it was. These items were renamed to give clearer meaning to their names.
 
 ```
 namespace ALLEGRO
